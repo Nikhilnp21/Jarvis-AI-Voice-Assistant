@@ -144,103 +144,103 @@
 
 # It is a chatgptbased
 
-import pyttsx3
-import speech_recognition as sr
-import pywhatkit as kit
-import datetime
-import wikipedia
-import os
+# import pyttsx3
+# import speech_recognition as sr
+# import pywhatkit as kit
+# import datetime
+# import wikipedia
+# import os
 
-# Initialize the pyttsx3 engine for speech
-engine = pyttsx3.init()
+# # Initialize the pyttsx3 engine for speech
+# engine = pyttsx3.init()
 
-# Set properties for voice speed and volume (optional)
-engine.setProperty('rate', 150)  # Speed of speech
-engine.setProperty('volume', 1)  # Volume level (0.0 to 1.0)
+# # Set properties for voice speed and volume (optional)
+# engine.setProperty('rate', 150)  # Speed of speech
+# engine.setProperty('volume', 1)  # Volume level (0.0 to 1.0)
 
-def speak(text):
-    """Function to speak the text."""
-    engine.say(text)
-    engine.runAndWait()
+# def speak(text):
+#     """Function to speak the text."""
+#     engine.say(text)
+#     engine.runAndWait()
 
-def take_command():
-    """Function to listen to voice input and convert it into text."""
-    recognizer = sr.Recognizer()
-    with sr.Microphone() as source:
-        print("Listening...")
-        recognizer.adjust_for_ambient_noise(source)  # Adjust for noise
-        audio = recognizer.listen(source)
+# def take_command():
+#     """Function to listen to voice input and convert it into text."""
+#     recognizer = sr.Recognizer()
+#     with sr.Microphone() as source:
+#         print("Listening...")
+#         recognizer.adjust_for_ambient_noise(source)  # Adjust for noise
+#         audio = recognizer.listen(source)
         
-        try:
-            print("Recognizing...")
-            query = recognizer.recognize_google(audio, language="en-in")
-            print(f"You said: {query}")
-            return query.lower()
-        except sr.UnknownValueError:
-            speak("Sorry, I did not understand that. Could you please repeat?")
-            return None
-        except sr.RequestError:
-            speak("Sorry, the service is down. Please try again later.")
-            return None
+#         try:
+#             print("Recognizing...")
+#             query = recognizer.recognize_google(audio, language="en-in")
+#             print(f"You said: {query}")
+#             return query.lower()
+#         except sr.UnknownValueError:
+#             speak("Sorry, I did not understand that. Could you please repeat?")
+#             return None
+#         except sr.RequestError:
+#             speak("Sorry, the service is down. Please try again later.")
+#             return None
 
-def wish_user():
-    """Function to wish the user based on the time of day."""
-    hour = datetime.datetime.now().hour
-    if hour >= 0 and hour < 12:
-        speak("Good Morning!")
-    elif hour >= 12 and hour < 18:
-        speak("Good Afternoon!")
-    else:
-        speak("Good Evening!")
+# def wish_user():
+#     """Function to wish the user based on the time of day."""
+#     hour = datetime.datetime.now().hour
+#     if hour >= 0 and hour < 12:
+#         speak("Good Morning!")
+#     elif hour >= 12 and hour < 18:
+#         speak("Good Afternoon!")
+#     else:
+#         speak("Good Evening!")
     
-    speak("How can I assist you today?")
+#     speak("How can I assist you today?")
 
-def tell_time():
-    """Function to tell the current time."""
-    current_time = datetime.datetime.now().strftime("%I:%M %p")
-    speak(f"The time is {current_time}")
+# def tell_time():
+#     """Function to tell the current time."""
+#     current_time = datetime.datetime.now().strftime("%I:%M %p")
+#     speak(f"The time is {current_time}")
 
-def search_wikipedia(query):
-    """Function to search Wikipedia and speak the result."""
-    speak("Searching Wikipedia...")
-    result = wikipedia.summary(query, sentences=2)
-    speak(result)
+# def search_wikipedia(query):
+#     """Function to search Wikipedia and speak the result."""
+#     speak("Searching Wikipedia...")
+#     result = wikipedia.summary(query, sentences=2)
+#     speak(result)
 
-def open_website(query):
-    """Function to open a website."""
-    website_name = query.replace("open", "").strip()
-    speak(f"Opening {website_name}...")
-    kit.playonyt(f"open {website_name}")
+# def open_website(query):
+#     """Function to open a website."""
+#     website_name = query.replace("open", "").strip()
+#     speak(f"Opening {website_name}...")
+#     kit.playonyt(f"open {website_name}")
 
-def play_music(query):
-    """Function to play music on YouTube."""
-    speak("Playing music on YouTube...")
-    kit.playonyt("music")
+# def play_music(query):
+#     """Function to play music on YouTube."""
+#     speak("Playing music on YouTube...")
+#     kit.playonyt("music")
 
-def main():
-    """Main function to drive the assistant."""
-    wish_user()
+# def main():
+#     """Main function to drive the assistant."""
+#     wish_user()
     
-    while True:
-        query = take_command()
+#     while True:
+#         query = take_command()
         
-        if query:
-            if "time" in query:
-                tell_time()
-            elif "wikipedia" in query:
-                search_wikipedia(query)
-            elif "open" in query:
-                open_website(query)
-            elif "play music" in query:
-                play_music(query)
-            elif "exit" in query or "quit" in query:
-                speak("Goodbye! Have a nice day!")
-                break
-            else:
-                speak("Sorry, I can't perform that task yet.")
+#         if query:
+#             if "time" in query:
+#                 tell_time()
+#             elif "wikipedia" in query:
+#                 search_wikipedia(query)
+#             elif "open" in query:
+#                 open_website(query)
+#             elif "play music" in query:
+#                 play_music(query)
+#             elif "exit" in query or "quit" in query:
+#                 speak("Goodbye! Have a nice day!")
+#                 break
+#             else:
+#                 speak("Sorry, I can't perform that task yet.")
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
 
 
 
