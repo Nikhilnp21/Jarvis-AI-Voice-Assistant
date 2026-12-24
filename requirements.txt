@@ -1,4 +1,7 @@
+numpy
 pyttsx3
 SpeechRecognition
 wikipedia
+ollama
+pypdf
 pywhatkit
